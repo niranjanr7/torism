@@ -1,0 +1,31 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const config = require('./config');
+const authRoutes = require('./routes/auth');
+const resourceRoutes = require('./routes/resources');
+const bookingRoutes = require('./routes/bookings');
+const reviewRoutes = require('./routes/reviews');
+const reportRoutes = require('./routes/reports');
+const notificationRoutes = require('./routes/notifications');
+const profileRoutes = require('./routes/profile');
+const { notFound, errorHandler } = require('./middleware/errors');
+
+const app = express();
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(cors({ origin: config.clientOrigin.split(',').map((origin) => origin.trim()) }));
+app.use(express.json({ limit: '1mb' }));
+app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 }), authRoutes);
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/api', resourceRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/profile', profileRoutes);
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
