@@ -15,7 +15,7 @@ const resources = {
   },
   packages: {
     collection: 'packages',
-    fields: ['destination_id', 'title', 'category', 'days', 'nights', 'price', 'discount_price', 'max_group_size', 'start_dates', 'inclusions', 'exclusions', 'highlights', 'gallery', 'status'],
+    fields: ['destination_id', 'title', 'category', 'days', 'nights', 'price', 'discount_price', 'rating_average', 'description', 'image', 'max_group_size', 'start_dates', 'inclusions', 'exclusions', 'highlights', 'gallery', 'status'],
     public: true,
     search: ['title', 'category'],
     filters: ['destination_id', 'category', 'status']

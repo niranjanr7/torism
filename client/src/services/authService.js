@@ -126,10 +126,37 @@ async function createCustomerProfile(user, name, phone = '') {
 }
 
 export async function registerTraveller({ name, email, phone, password }) {
-  const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  let user;
   try {
-    const profile = await createCustomerProfile(credential.user, name.trim(), phone.trim());
-    return { user: credential.user, profile };
+    const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    user = credential.user;
+  } catch (error) {
+    if (error.code !== 'auth/email-already-in-use') throw error;
+
+    const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
+    user = credential.user;
+    let profileMissing = false;
+    try {
+      await getUserProfile(user.uid);
+    } catch (profileError) {
+      if (profileError.code !== 'profile-missing') {
+        await signOut(auth);
+        throw profileError;
+      }
+      profileMissing = true;
+    }
+    if (!profileMissing) {
+      await signOut(auth);
+      throw new AuthServiceError(
+        'auth/email-already-in-use',
+        'An account already exists for this email. Try signing in instead.'
+      );
+    }
+  }
+
+  try {
+    const profile = await createCustomerProfile(user, name.trim(), phone.trim());
+    return { user, profile };
   } catch (error) {
     await signOut(auth);
     throw error;

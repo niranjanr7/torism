@@ -8,8 +8,18 @@ React/Vite frontend and Node.js/Express API for the Tourism Management System. F
 2. Configure server-side Firebase credentials. For local development, create a service-account key in Firebase project settings and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path. Never commit or share the key. On Google Cloud, use Application Default Credentials from the service's attached identity instead.
 3. Copy `.env.example` to `.env`, set `FIREBASE_PROJECT_ID`, `CLIENT_ORIGIN`, and `TAX_RATE`. The Google credential path can be set in `.env` or in the shell before starting Node.
 4. Install dependencies with `npm install`. To add the login UI dependencies manually, run `npm install tailwindcss @tailwindcss/vite lucide-react`.
-5. Create the first admin identity and profile by setting `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (minimum 8 characters), and optionally `ADMIN_PHONE`, then run `npm run create-admin`.
-6. In PowerShell, start the API and frontend together with `npm.cmd run dev` (or `npm run dev` in a shell that allows npm scripts). The terminal prints the frontend URL `http://localhost:5173/` and API health URL `http://localhost:3000/api/health`. Open the frontend link in your browser. Use `npm.cmd run dev:api` to run only the API or `npm.cmd run dev:web` to run only the frontend.
+5. To add the curated India travel catalog, run `npm.cmd run seed:travel` from the repository root after configuring Firebase credentials. The command creates missing destination and package records and leaves existing records and traveler data untouched.
+6. Create the first admin identity and profile by setting `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (minimum 8 characters), and optionally `ADMIN_PHONE`, then run `npm run create-admin`.
+7. In PowerShell, create a guide login and profile from the repository root by setting `GUIDE_NAME`, `GUIDE_EMAIL`, and optional `GUIDE_PHONE`, then enter `GUIDE_PASSWORD` through a secure prompt and run `npm.cmd run create-guide`:
+   ```powershell
+   $env:GUIDE_NAME = "Guide"
+   $env:GUIDE_EMAIL = "ash075211@gmail.com"
+   $securePassword = Read-Host "Guide password" -AsSecureString
+   $env:GUIDE_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Password
+   try { npm.cmd run create-guide } finally { Remove-Item Env:GUIDE_NAME, Env:GUIDE_EMAIL, Env:GUIDE_PASSWORD }
+   ```
+   The command requires Firebase Admin credentials, creates an active guide account and profile, and starts the guide with free availability. Add their languages, expertise, experience, and fee under **Admin → Tour Guides**. Run it once per guide.
+8. In PowerShell, start the API and frontend together with `npm.cmd run dev` (or `npm run dev` in a shell that allows npm scripts). The terminal prints the frontend URL `http://localhost:5173/` and API health URL `http://localhost:3000/api/health`. Open the frontend link in your browser. Use `npm.cmd run dev:api` to run only the API or `npm.cmd run dev:web` to run only the frontend.
 
 The client Firebase web configuration lives in `client/.env.local` (ignored by Git). The checked-in `client/.env.example` is a placeholder for other developers. The web API key is intended for client identification; it is not an Admin SDK credential. The backend still needs its own `GOOGLE_APPLICATION_CREDENTIALS` service-account path or a Google Cloud application identity.
 

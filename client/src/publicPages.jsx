@@ -146,6 +146,7 @@ export function PackagesPage() {
         (!category || pack.category === category) &&
         (!maxPrice || Number(pack.discount_price ?? pack.price) <= Number(maxPrice));
     });
+    if (sort === 'featured') rows.sort((a, b) => Number(b.rating_average || 0) - Number(a.rating_average || 0));
     if (sort === 'price-low') rows.sort((a, b) => Number(a.discount_price ?? a.price) - Number(b.discount_price ?? b.price));
     if (sort === 'price-high') rows.sort((a, b) => Number(b.discount_price ?? b.price) - Number(a.discount_price ?? a.price));
     return rows;

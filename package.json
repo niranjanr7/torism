@@ -12,6 +12,8 @@
     "build:web": "vite build --config client/vite.config.mjs",
     "preview:web": "vite preview --config client/vite.config.mjs",
     "create-admin": "node src/scripts/create-admin.js",
+    "create-guide": "node src/scripts/create-guide.js",
+    "seed:travel": "node src/scripts/seed-travel-data.js",
     "test": "node --test"
   },
   "engines": {
