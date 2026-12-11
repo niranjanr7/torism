@@ -60,7 +60,7 @@ export function PublicLayout() {
   return (
     <div className="public-shell">
       <header className="public-header">
-        <Link to="/" className="brand"><span className="brand-mark">t.</span><span>torism<span className="brand-period">.</span><small>TRAVEL, THOUGHTFULLY</small></span></Link>
+        <Link to="/" className="brand"><span className="brand-mark">t.</span><span>tourism<span className="brand-period">.</span><small>TRAVEL, THOUGHTFULLY</small></span></Link>
         <button className="mobile-menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? '×' : '☰'}</button>
         <nav className={`public-nav${menuOpen ? ' is-open' : ''}`}>
           {publicLinks.map((item) => <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
@@ -82,12 +82,12 @@ export function PublicLayout() {
       <main><Outlet /></main>
       {!isAuthPage && <footer className="public-footer">
         <div className="footer-main">
-          <div><Link to="/" className="brand brand-light"><span className="brand-mark">t.</span><span>torism<span className="brand-period">.</span><small>TRAVEL, THOUGHTFULLY</small></span></Link><p>Thoughtful journeys. Meaningful places. Memories that stay with you.</p></div>
+          <div><Link to="/" className="brand brand-light"><span className="brand-mark">t.</span><span>tourism<span className="brand-period">.</span><small>TRAVEL, THOUGHTFULLY</small></span></Link><p>Thoughtful journeys. Meaningful places. Memories that stay with you.</p></div>
           <div><strong>Explore</strong><Link to="/destinations">Destinations</Link><Link to="/packages">Experiences</Link></div>
           <div><strong>Good to know</strong><Link to="/about">Our story</Link><Link to="/contact">Contact us</Link></div>
-          <div><strong>Get in touch</strong><span>hello@torism.travel</span><span>Mon – Sat · 9am–6pm IST</span></div>
+          <div><strong>Get in touch</strong><span>hello@tourism.travel</span><span>Mon – Sat · 9am–6pm IST</span></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Torism Travel Co.</span><span>Made for the journeys that matter.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Tourism Travel Co.</span><span>Made for the journeys that matter.</span></div>
       </footer>}
     </div>
   );
@@ -107,7 +107,7 @@ export function DashboardLayout({ role }) {
   return (
     <div className="dashboard-shell">
       <aside className={`dashboard-sidebar${drawerOpen ? ' drawer-open' : ''}`}>
-        <Link to="/" className="brand dashboard-brand"><span className="brand-mark">t.</span><span>torism<span className="brand-period">.</span><small>{title.toUpperCase()}</small></span></Link>
+        <Link to="/" className="brand dashboard-brand"><span className="brand-mark">t.</span><span>tourism<span className="brand-period">.</span><small>{title.toUpperCase()}</small></span></Link>
         <div className="sidebar-section-label">MENU</div>
         <nav className="dashboard-menu">
           {menus[role].map((item) => (

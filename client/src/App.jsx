@@ -99,6 +99,6 @@ function NotFoundPage() {
 
 function GuideAvailabilityPage() {
   const { profile } = useAuth();
-  return <div className="dashboard-page"><span className="eyebrow">A LITTLE ROOM TO BREATHE</span><h1>Availability</h1><p className="page-description">Your availability is managed by the travel administrator so tour assignments stay in sync.</p><div className="dashboard-panel availability-note"><span className="stat-icon">◷</span><div><h2>Need to update your calendar?</h2><p>Get in touch with the admin team to mark leave or confirm the days you’re available.</p><a className="button button-primary button-small" href="mailto:hello@torism.travel?subject=Guide%20availability">Request an update ↗</a></div><small>Signed in as {profile?.name}</small></div></div>;
+  return <div className="dashboard-page"><span className="eyebrow">A LITTLE ROOM TO BREATHE</span><h1>Availability</h1><p className="page-description">Your availability is managed by the travel administrator so tour assignments stay in sync.</p><div className="dashboard-panel availability-note"><span className="stat-icon">◷</span><div><h2>Need to update your calendar?</h2><p>Get in touch with the admin team to mark leave or confirm the days you’re available.</p><a className="button button-primary button-small" href="mailto:hello@tourism.travel?subject=Guide%20availability">Request an update ↗</a></div><small>Signed in as {profile?.name}</small></div></div>;
 }
 
