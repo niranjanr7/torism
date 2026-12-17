@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { api } from './api';
 import { useAuth } from './AuthContext';
@@ -52,6 +52,55 @@ export function PageHeading({ eyebrow, title, description, action }) {
       </div>
       {action}
     </div>
+  );
+}
+
+export function DashboardWelcome({ role, eyebrow, title, description, action }) {
+  const artwork = {
+    customer: { label: 'YOUR ESCAPE PLANNER', icon: '⌖', note: 'A new story is waiting' },
+    admin: { label: 'TRAVEL OPERATIONS', icon: '✳', note: 'Every detail in motion' },
+    guide: { label: 'FIELD NOTES', icon: '↗', note: 'The road ahead looks good' }
+  }[role];
+
+  return (
+    <section className={`dashboard-welcome dashboard-welcome-${role}`}>
+      <div className="dashboard-welcome-copy">
+        <span className="dashboard-welcome-eyebrow"><i />{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <div className="dashboard-welcome-actions">{action}</div>
+      </div>
+      <div className="dashboard-welcome-art" aria-hidden="true">
+        <svg viewBox="0 0 480 270" role="presentation">
+          <defs>
+            <linearGradient id={`welcome-sky-${role}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="rgba(255,255,255,.2)" />
+              <stop offset="1" stopColor="rgba(255,255,255,.02)" />
+            </linearGradient>
+            <clipPath id={`welcome-clip-${role}`}><rect x="22" y="18" width="426" height="230" rx="22" /></clipPath>
+          </defs>
+          <g clipPath={`url(#welcome-clip-${role})`}>
+            <rect x="22" y="18" width="426" height="230" fill={`url(#welcome-sky-${role})`} />
+            <circle cx="345" cy="73" r="32" fill="var(--welcome-sun)" />
+            <path d="M15 188 130 74l101 107 67-70 145 116v42H15z" fill="var(--welcome-hill-back)" />
+            <path d="m190 161 41 20-54-57-47 51 24-9 13 16 15-21 8 10z" fill="rgba(255,255,255,.38)" />
+            <path d="m33 209 108-91 74 69 68-47 151 87v32H33z" fill="var(--welcome-hill-front)" />
+            <path d="M13 227c86-28 122 22 200 3s138-25 243 6v31H13z" fill="var(--welcome-water)" />
+            <path d="M68 226c55-33 110-22 146-4 44 22 92 19 144-8" fill="none" stroke="rgba(255,255,255,.78)" strokeDasharray="5 8" strokeLinecap="round" strokeWidth="3" />
+            <circle cx="358" cy="205" r="18" fill="var(--welcome-pin-halo)" />
+            <path d="M358 195c-6 0-10 5-10 10 0 8 10 19 10 19s10-11 10-19c0-5-4-10-10-10zm0 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="var(--welcome-pin)" />
+          </g>
+        </svg>
+        <div className="dashboard-welcome-art-card">
+          <span>{artwork.icon}</span>
+          <div><small>{artwork.label}</small><strong>{artwork.note}</strong></div>
+          <i>↗</i>
+        </div>
+        <span className="dashboard-welcome-sparkle sparkle-one">✦</span>
+        <span className="dashboard-welcome-sparkle sparkle-two">✧</span>
+      </div>
+      <span className="dashboard-welcome-orbit" aria-hidden="true" />
+    </section>
   );
 }
 
@@ -154,13 +203,39 @@ export function DashboardNavLink({ to, icon, children, end = false, onClick }) {
   );
 }
 
-export function StatCard({ icon, label, value, note, tone = 'blue' }) {
+export function StatCard({ icon, label, value, note, tone = 'blue', animate = false, actionLabel, actionTo }) {
+  const [displayValue, setDisplayValue] = useState(value);
+
+  useEffect(() => {
+    if (!animate || typeof value !== 'number' || !Number.isFinite(value)) {
+      setDisplayValue(value);
+      return undefined;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayValue(value);
+      return undefined;
+    }
+
+    const startedAt = performance.now();
+    const duration = 650;
+    let frameId;
+    function tick(now) {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      setDisplayValue(Math.round(value * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frameId = window.requestAnimationFrame(tick);
+    }
+    setDisplayValue(0);
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [animate, value]);
+
   return (
     <article className={`stat-card stat-${tone}`}>
       <span className="stat-icon">{icon}</span>
       <span className="stat-label">{label}</span>
-      <strong>{value}</strong>
+      <strong>{animate ? displayValue : value}</strong>
       {note && <small>{note}</small>}
+      {actionLabel && actionTo && <Link className="stat-action" to={actionTo}>{actionLabel}<span>↗</span></Link>}
     </article>
   );
 }

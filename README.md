@@ -4,11 +4,25 @@ React/Vite frontend and Node.js/Express API for the Tourism Management System. F
 
 ## Firebase setup
 
+### Existing local configuration
+
+This workspace is already configured for Firebase project `tournext-client`. The Firebase Web App values, including the web API key, are in `client/.env.local`; backend settings are in the root `.env`. Both files are ignored by Git and should stay on your machine. Open `client/.env.local` in VS Code to inspect the Web App configuration; do not copy the backend service-account JSON into the client folder or share it.
+
+The root `.env` already points `GOOGLE_APPLICATION_CREDENTIALS` to a local service-account file outside the project. Keep that file private and out of source control. For another developer or machine, create a service-account key in Firebase Console → Project settings → Service accounts, store it outside the repository in a protected location, and update only the local `GOOGLE_APPLICATION_CREDENTIALS` path. On Google Cloud, use the service's attached identity/Application Default Credentials instead of downloading a key.
+
+To start the configured API and frontend from the project root in PowerShell:
+
+```powershell
+npm.cmd run dev
+```
+
+For a new local setup, copy `.env.example` to `.env` and `client/.env.example` to `client/.env.local`, then fill them with values from the Firebase project. The frontend configuration uses `VITE_API_URL`, `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, and optional `VITE_FIREBASE_MEASUREMENT_ID`. Never put Admin credentials in any `VITE_` variable.
+
 1. Create a Firebase project, enable **Authentication → Email/Password** and (if using the Traveller Google button) **Google**, and create a **Cloud Firestore** database.
 2. Configure server-side Firebase credentials. For local development, create a service-account key in Firebase project settings and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path. Never commit or share the key. On Google Cloud, use Application Default Credentials from the service's attached identity instead.
 3. Copy `.env.example` to `.env`, set `FIREBASE_PROJECT_ID`, `CLIENT_ORIGIN`, and `TAX_RATE`. The Google credential path can be set in `.env` or in the shell before starting Node.
 4. Install dependencies with `npm install`. To add the login UI dependencies manually, run `npm install tailwindcss @tailwindcss/vite lucide-react`.
-5. To add the curated India travel catalog, run `npm.cmd run seed:travel` from the repository root after configuring Firebase credentials. The command creates missing destination and package records and leaves existing records and traveler data untouched.
+5. To add the curated India travel catalog, run `npm.cmd run seed:travel` from the repository root after configuring Firebase credentials. The command creates missing destination, package, sample hotel, room, and package-linked transport records and leaves existing records and traveler data untouched. The seeded hotel names, room rates, transport operators, schedules, and fares are illustrative starter data; verify them with real providers before offering them for sale.
 6. Create the first admin identity and profile by setting `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (minimum 8 characters), and optionally `ADMIN_PHONE`, then run `npm run create-admin`.
 7. In PowerShell, create a guide login and profile from the repository root by setting `GUIDE_NAME`, `GUIDE_EMAIL`, and optional `GUIDE_PHONE`, then enter `GUIDE_PASSWORD` through a secure prompt and run `npm.cmd run create-guide`:
    ```powershell
@@ -102,6 +116,8 @@ Each top-level Firestore collection contains one document per record. Document I
 | `notifications/{id}` | user_id, title, message, type, read_status |
 | `settings/{id}` / `wishlist/{id}` | company settings and customer-saved package references |
 
+The travel seed also adds one sample stay and room inventory record for each curated destination, plus a package-linked bus/coach option (and a private transfer for Leh). These are starter records, not confirmed hotel inventory or operator schedules; replace or verify their details before using them commercially.
+
 The API sets `created_at`/`updated_at` values using Firestore server timestamps. Roles and account status are read from `users/{uid}` on each authenticated API request, so changing a role or blocking an account takes effect without waiting for a token refresh. Firebase custom claims are also set for managed staff/admin accounts as supporting identity metadata.
 
 New user profiles also include this login-facing structure (the API keeps legacy snake_case timestamps and fields where needed by existing endpoints):
@@ -162,6 +178,10 @@ Admin-created users are provisioned in Firebase Authentication and Firestore wit
 Booking price is the package's `discount_price` when set, otherwise its regular `price`, multiplied by all travellers, plus `TAX_RATE` percent. Children currently use the same per-person price because child-specific pricing is not in the supplied data model. New bookings and payment records remain `pending` until staff confirm them.
 
 There is no payment provider, email/SMS gateway, PDF generator, file upload/KYC service, or automated refund integration in this backend. A payment record is only pending; it must not be presented as a completed charge. Cancellation marks a booking cancelled and notifies the customer; an administrator must apply the configured policy and process/record any real refund.
+
+## Traveller smart budget
+
+Travellers can use **My travels → Smart budget** to enter a trip estimate and traveller count, break the estimate down across transport, accommodation, food, and tickets, and compare it with a selected active package's current listed price multiplied by the group size (using its discounted price when available). Any displayed savings are a planning comparison, not a guarantee, because package inclusions may differ from the traveller's estimate; taxes are due at checkout. The planner is saved in that traveller's browser on the current device and does not create bookings or payment records. Destination suggestions use the lowest active package price per traveller multiplied by the group size.
 
 ## Tests
 

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1800" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6e8c9"/>
+      <stop offset=".48" stop-color="#d8b46a"/>
+      <stop offset="1" stop-color="#a77c39"/>
+    </linearGradient>
+    <linearGradient id="ticket" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff8e9"/>
+      <stop offset="1" stop-color="#f2e3c7"/>
+    </linearGradient>
+    <linearGradient id="compass-face" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9f0dc"/>
+      <stop offset=".55" stop-color="#e4d1a7"/>
+      <stop offset="1" stop-color="#c5a263"/>
+    </linearGradient>
+    <filter id="paper-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#174b52" flood-opacity=".17"/>
+    </filter>
+    <style>
+      @keyframes compass-turn { to { transform: rotate(360deg); } }
+      @keyframes cloud-drift { 50% { transform: translateX(8px); } }
+      @keyframes plane-drift { 50% { transform: translate(8px,-4px); } }
+      .compass-needle { transform-box: fill-box; transform-origin: center; animation: compass-turn 100s linear infinite; }
+      .cloud { animation: cloud-drift 22s ease-in-out infinite; }
+      .plane { animation: plane-drift 14s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .compass-needle, .cloud, .plane { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g opacity=".56" stroke="#1b7776" stroke-width="2">
+    <path d="M170 395c145-105 251-107 370-33s186 73 284 2 190-87 322-18" stroke-dasharray="3 12" stroke-linecap="round" opacity=".34"/>
+    <path d="M185 1170c114-78 213-77 321-4s183 89 286 35 196-104 321-48" stroke-dasharray="3 12" stroke-linecap="round" opacity=".28"/>
+    <path d="M320 260c176-153 399-180 654-84" stroke-dasharray="2 11" stroke-linecap="round" opacity=".2"/>
+  </g>
+
+  <g class="cloud" transform="translate(1305 105)" opacity=".42" fill="#fff">
+    <path d="M8 36c0-10 8-18 18-18 5-12 22-16 32-6 10-7 25-2 28 10 11 0 19 8 19 18 0 10-8 17-19 17H27C16 57 8 49 8 36Z"/>
+    <path d="M33 68c0-7 6-13 13-13 4-9 16-11 23-4 7-5 18-1 20 7 8 0 14 6 14 13s-6 12-14 12H47c-8 0-14-6-14-15Z" opacity=".6"/>
+  </g>
+
+  <g class="plane" transform="translate(1110 340)" opacity=".6" fill="#0b6670">
+    <path d="m2 20 26-8 16-12 6 2-9 14 18-5 4 3-20 11-2 14-4 2-5-13-19 8-4-2 13-12-19 1z"/>
+  </g>
+
+  <g transform="translate(13 146) rotate(-11)" opacity=".56" filter="url(#paper-shadow)">
+    <circle cx="74" cy="74" r="67" stroke="#b65f50" stroke-width="3" stroke-dasharray="5 5"/>
+    <circle cx="74" cy="74" r="55" stroke="#b65f50" stroke-width="2"/>
+    <path d="M30 74h88M74 30v88" stroke="#b65f50" stroke-width="1" opacity=".6"/>
+    <text x="74" y="58" fill="#a84f43" font-family="Georgia,serif" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">PASSPORT</text>
+    <text x="74" y="79" fill="#a84f43" font-family="Georgia,serif" font-size="10" letter-spacing="1.5" text-anchor="middle">SKY EXPLORER</text>
+    <text x="74" y="99" fill="#a84f43" font-family="Georgia,serif" font-size="9" letter-spacing="2" text-anchor="middle">EST. 2026</text>
+    <path d="m35 40 4 4 7-8m59 0 4 4 7-8M35 105l4 4 7-8m59 0 4 4 7-8" stroke="#a84f43" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(1360 107)" filter="url(#paper-shadow)">
+    <circle cx="76" cy="76" r="72" fill="url(#brass)" opacity=".76"/>
+    <circle cx="76" cy="76" r="62" fill="url(#compass-face)" stroke="#fff4d9" stroke-width="2"/>
+    <circle cx="76" cy="76" r="51" stroke="#8f6e35" stroke-width="1.5" opacity=".8"/>
+    <circle cx="76" cy="76" r="43" stroke="#b49456" stroke-width="1" stroke-dasharray="2 4"/>
+    <g stroke="#806333" stroke-width="2" opacity=".8">
+      <path d="M76 22v8m0 92v8M22 76h8m92 0h8M38 38l6 6m64 64 6 6m0-76-6 6m-64 64-6 6"/>
+    </g>
+    <text x="76" y="20" fill="#6d542d" font-family="Georgia,serif" font-size="10" font-weight="700" text-anchor="middle">N</text>
+    <text x="76" y="143" fill="#6d542d" font-family="Georgia,serif" font-size="8" text-anchor="middle">S</text>
+    <g class="compass-needle">
+      <path d="m76 38 11 38-11 38-11-38z" fill="#0b6670" stroke="#fff2d6" stroke-width="2"/>
+      <path d="m76 38 11 38-11-7z" fill="#d56f58"/>
+      <circle cx="76" cy="76" r="5" fill="#f9f0dc" stroke="#6b552f" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(-185 642) rotate(-5)" opacity=".53" filter="url(#paper-shadow)">
+    <path d="M12 5h225a12 12 0 0 1 12 12v102a12 12 0 0 1-12 12H12A12 12 0 0 1 0 119V17A12 12 0 0 1 12 5Z" fill="url(#ticket)" stroke="#b18c4f" stroke-width="2"/>
+    <path d="M190 6v124" stroke="#b18c4f" stroke-width="2" stroke-dasharray="4 5"/>
+    <text x="17" y="31" fill="#0b6670" font-family="Georgia,serif" font-size="12" font-weight="700" letter-spacing="1.5">BOARDING PASS</text>
+    <text x="18" y="55" fill="#957345" font-family="Arial,sans-serif" font-size="7" letter-spacing="1">FROM</text>
+    <text x="18" y="70" fill="#064e55" font-family="Georgia,serif" font-size="12">HERE</text>
+    <text x="100" y="55" fill="#957345" font-family="Arial,sans-serif" font-size="7" letter-spacing="1">TO</text>
+    <text x="100" y="70" fill="#064e55" font-family="Georgia,serif" font-size="12">SOMEWHERE</text>
+    <path d="M18 88h152" stroke="#bcaa84" stroke-width="1"/>
+    <text x="18" y="106" fill="#8a7652" font-family="Arial,sans-serif" font-size="7" letter-spacing="1">EXPLORE · TRAVEL · DISCOVER</text>
+    <g transform="translate(204 47)" fill="#b18745">
+      <path d="m1 12 17-5 10-7 4 1-6 9 13-3 3 2-14 7-2 10-3 1-4-9-13 6-3-1 9-9-11 1z"/>
+      <path d="M9 35h15m-15 5h15m-15 5h15m-15 5h15" stroke="#b18745" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(1360 580)" opacity=".5">
+    <path d="M53 0C24 0 8 23 12 48c3 19 18 34 36 49h10c18-15 33-30 36-49C98 23 82 0 53 0Z" fill="#ffb58a" stroke="#fff4e5" stroke-width="3"/>
+    <path d="M18 43h70M29 70h48M46 96h14l-2 11h-10zM48 107l-7 20m18-20 7 20" stroke="#fff4e5" stroke-linecap="round" stroke-width="3"/>
+    <path d="M33 14c-7 10-8 21-4 30m39-30c7 10 8 21 4 30" stroke="#d98968" stroke-linecap="round" stroke-width="3" opacity=".65"/>
+  </g>
+
+  <g transform="translate(1360 1010)" opacity=".47">
+    <circle cx="70" cy="70" r="65" fill="#dceff8" stroke="#0d7777" stroke-width="3"/>
+    <ellipse cx="70" cy="70" rx="30" ry="65" stroke="#0d7777" stroke-width="2"/>
+    <path d="M6 70h128M18 42h104M18 98h104M70 5c20 18 29 40 29 65s-9 47-29 65M70 5C50 23 41 45 41 70s9 47 29 65" stroke="#0d7777" stroke-width="1.6"/>
+    <path d="M89 46c-11 0-19 8-19 19 0 14 19 34 19 34s19-20 19-34c0-11-8-19-19-19Zm0 26a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" fill="#d56f58" stroke="#fff4e5" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(-160 1280) rotate(4)" opacity=".48" filter="url(#paper-shadow)">
+    <rect x="0" y="0" width="216" height="140" rx="4" fill="url(#ticket)" stroke="#b18c4f" stroke-width="2"/>
+    <path d="M12 12h192v86H12z" fill="#dceff8"/>
+    <path d="m12 80 46-42 32 32 34-48 80 64v12H12z" fill="#5b9691" opacity=".85"/>
+    <path d="m60 58 22-20 24 24 18-28 43 41H60z" fill="#f5e8d0"/>
+    <circle cx="165" cy="34" r="13" fill="#d8b46a"/>
+    <path d="M22 115h90m0 12H22m102-12h70m-70 12h52" stroke="#ab8b55" stroke-width="2" stroke-linecap="round" opacity=".68"/>
+    <text x="14" y="108" fill="#0b6670" font-family="Georgia,serif" font-size="8" font-weight="700" letter-spacing="1.3">POSTCARD FROM SOMEWHERE</text>
+  </g>
+
+  <g transform="translate(1305 1515)" opacity=".48">
+    <path d="M22 35c0-12 10-22 22-22 7-15 28-19 41-6 13-9 32-3 36 13 14 0 24 10 24 24 0 13-10 22-24 22H46c-14 0-24-11-24-31Z" fill="#fff" stroke="#88b8bc" stroke-width="2"/>
+    <path d="M44 76c0-8 7-15 15-15 5-10 20-12 28-4 8-6 22-2 24 8 9 0 16 7 16 15s-7 14-16 14H61c-10 0-17-7-17-18Z" fill="#fff" stroke="#88b8bc" stroke-width="2" opacity=".8"/>
+  </g>
+
+  <g transform="translate(1360 1450) rotate(7)" opacity=".5" filter="url(#paper-shadow)">
+    <path d="M10 0h176a10 10 0 0 1 10 10v93a10 10 0 0 1-10 10H10A10 10 0 0 1 0 103V10A10 10 0 0 1 10 0Z" fill="url(#ticket)" stroke="#b18c4f" stroke-width="2"/>
+    <text x="14" y="25" fill="#0b6670" font-family="Georgia,serif" font-size="10" font-weight="700" letter-spacing="1">TRAVEL LABEL</text>
+    <path d="M15 39h94v52H15z" fill="#dceff8" stroke="#b18c4f" stroke-width="1"/>
+    <path d="m17 79 24-23 18 18 20-29 28 30v9H17z" fill="#5b9691"/>
+    <path d="M125 43h53m-53 11h41m-41 11h48" stroke="#9e8457" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="151" cy="85" r="13" stroke="#d56f58" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="m145 85 4 4 8-10" stroke="#d56f58" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(475 1020)" opacity=".2" stroke="#0d7777" stroke-width="3" stroke-linejoin="round">
+    <path d="m7 38 25-22 40 4 15 19-9 13-22 2-12 17-28-3-15-17Zm78-21 22-11 30 7 12 16-15 9-21-5-15 12-15-13Zm78 18 31-10 34 8 20 18-11 17-32 4-23-14-26 5-11-15Zm-72 60 17-12 22 5 10 18-13 25-20 1-15-16Z"/>
+    <path d="M4 75c52-33 104-31 152 0s90 36 142 6" stroke-dasharray="4 10" stroke-linecap="round"/>
+    <circle cx="4" cy="75" r="6" fill="#d8b46a" stroke="none"/>
+    <circle cx="298" cy="81" r="6" fill="#ffb58a" stroke="none"/>
+  </g>
+</svg>

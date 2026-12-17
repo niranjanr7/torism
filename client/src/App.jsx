@@ -3,7 +3,7 @@ import { useAuth } from './context/AuthContext';
 import { DashboardLayout, PublicLayout } from './layouts';
 import {
   AdminBookingsPage, AdminDashboard, AdminResourcePage, AdminReviewsPage, CustomerBookingsPage,
-  CustomerDashboard, CustomerReviewsPage, GuideDashboard, GuideToursPage, NotificationsPage,
+  CustomerBudgetPage, CustomerDashboard, CustomerReviewsPage, GuideDashboard, GuideToursPage, NotificationsPage,
   ProfilePage, ReportsPage, WishlistPage
 } from './dashboardPages';
 import {
@@ -36,6 +36,7 @@ export default function App() {
           <Route path="customer" element={<DashboardLayout role="customer" />}>
             <Route index element={<RoleDashboard />} />
             <Route path="dashboard" element={<CustomerDashboard />} />
+            <Route path="budget" element={<CustomerBudgetPage />} />
             <Route path="bookings" element={<CustomerBookingsPage />} />
             <Route path="wishlist" element={<WishlistPage />} />
             <Route path="reviews" element={<CustomerReviewsPage />} />

@@ -13,6 +13,7 @@ const publicLinks = [
 const menus = {
   customer: [
     { to: '/customer/dashboard', icon: '⌂', label: 'Overview' },
+    { to: '/customer/budget', icon: '₹', label: 'Smart budget' },
     { to: '/customer/bookings', icon: '▣', label: 'My bookings' },
     { to: '/customer/wishlist', icon: '♡', label: 'Saved journeys' },
     { to: '/customer/reviews', icon: '☆', label: 'My reviews' },

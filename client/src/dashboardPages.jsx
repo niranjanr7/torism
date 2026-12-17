@@ -1,40 +1,63 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CalendarDays, CircleCheck, Heart, Star } from 'lucide-react';
 import { api } from './api';
 import { useAuth } from './AuthContext';
 import {
-  DataTable, EmptyState, ErrorState, Loading, PageHeading, SectionHeading, StatCard, StatusBadge
+  DashboardWelcome, DataTable, EmptyState, ErrorState, Loading, PageHeading, SectionHeading, StatCard, StatusBadge
 } from './components';
 import { useList, useRecord } from './hooks';
 import { destinationName, imageUrl, money, shortDate } from './utils';
 import { uploadImage } from './upload';
+import BudgetCalculator from './pages/customer/BudgetCalculator';
+import {
+  DestinationExplorer, TravelInspiration, TravellerHero, UpcomingTrips
+} from './pages/customer/TravellerDashboardSections';
+
+export function CustomerBudgetPage() {
+  return <BudgetCalculator />;
+}
 
 export function CustomerDashboard() {
   const { profile } = useAuth();
   const { data: bookings, loading, error, refresh } = useList('/bookings?limit=50');
-  const { data: wishlist } = useList('/profile/wishlist');
-  const { data: notifications } = useList('/notifications?unread=true');
-  const upcoming = bookings.filter((item) => ['pending', 'confirmed'].includes(item.status));
-  const nextTrip = upcoming.slice().sort((a, b) => String(a.travel_date).localeCompare(String(b.travel_date)))[0];
-  const paidTotal = bookings.reduce((sum, item) => sum + (item.status === 'completed' ? Number(item.total || 0) : 0), 0);
+  const { data: wishlist, loading: wishlistLoading, error: wishlistError, refresh: refreshWishlist } = useList('/profile/wishlist');
+  const { data: reviews, loading: reviewsLoading, error: reviewsError, refresh: refreshReviews } = useList('/reviews/mine');
+  const { data: destinations, loading: destinationsLoading, error: destinationsError, refresh: refreshDestinations } = useList('/destinations?limit=100');
+  const { data: packages, loading: packagesLoading, error: packagesError, refresh: refreshPackages } = useList('/packages?limit=100');
+  const date = new Date();
+  const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const upcoming = bookings
+    .filter((item) => ['pending', 'confirmed'].includes(item.status) && item.travel_date >= today)
+    .sort((a, b) => String(a.travel_date).localeCompare(String(b.travel_date)))
+    .map((trip) => {
+      const pack = packages.find((item) => item.id === trip.package_id);
+      return {
+        ...trip,
+        package_title: trip.package_title || pack?.title,
+        package_image: pack ? imageUrl(pack.gallery, imageUrl(pack.image)) : trip.package_image,
+        package_days: pack?.days,
+        destination_name: pack?.destination_id
+          ? destinationName(pack.destination_id, destinations)
+          : trip.destination_name
+      };
+    });
 
   return (
-    <div className="dashboard-page">
-      <PageHeading eyebrow="YOUR NEXT CHAPTER" title={`Good to see you, ${profile?.name?.split(' ')[0] || 'traveler'}.`} description="Here’s a little look at what’s on the horizon." action={<Link className="button button-primary" to="/packages">Find a journey ↗</Link>} />
+    <div className="dashboard-page traveller-dashboard">
+      <TravellerHero name={profile?.name?.split(' ')[0]} destinations={destinations} />
       {error && <ErrorState message={error} onRetry={refresh} />}
-      <div className="stats-grid"><StatCard icon="▣" label="Upcoming trips" value={loading ? '—' : upcoming.length} tone="blue" /><StatCard icon="✓" label="Journeys taken" value={loading ? '—' : bookings.filter((item) => item.status === 'completed').length} tone="green" /><StatCard icon="♡" label="Saved journeys" value={wishlist.length} tone="orange" /><StatCard icon="♧" label="New updates" value={notifications.length} tone="purple" /></div>
-      <div className="customer-dash-grid">
-        <section className="dashboard-panel next-trip-panel">
-          <div className="panel-heading"><div><span className="eyebrow">UP NEXT</span><h2>Your next little escape</h2></div><Link to="/customer/bookings">All bookings ↗</Link></div>
-          {loading ? <Loading /> : nextTrip ? <div className="next-trip-card">
-            <div className="next-trip-image" style={{ backgroundImage: `url("${imageUrl(nextTrip.package_image)}")` }}><StatusBadge status={nextTrip.status} /></div>
-            <div className="next-trip-copy"><span className="eyebrow">{shortDate(nextTrip.travel_date, { weekday: 'long', day: 'numeric', month: 'long' })}</span><h3>{nextTrip.package_title || 'A new journey'}</h3><p>{nextTrip.destination_name || 'A thoughtfully planned getaway'}</p><div className="next-trip-meta"><span>Booking · {nextTrip.id?.slice(-8).toUpperCase()}</span><strong>{money(nextTrip.total)}</strong></div><Link className="text-link" to="/customer/bookings">View booking details <span>↗</span></Link></div>
-          </div> : <EmptyState title="A little space for your next trip" message="Your upcoming bookings will find a home here." action="Find an experience" />}
-        </section>
-        <section className="dashboard-panel recommendation-panel">
-          <span className="eyebrow">A LITTLE INSPIRATION</span><h2>Somewhere good<br />is waiting.</h2><p>Browse escapes picked for the kind of traveler you are.</p><Link className="button button-dark" to="/packages">Explore journeys ↗</Link><div className="recommendation-shapes"><span>✳</span><span>✧</span></div>
-        </section>
+      {wishlistError && <ErrorState message={wishlistError} onRetry={refreshWishlist} />}
+      {reviewsError && <ErrorState message={reviewsError} onRetry={refreshReviews} />}
+      <div className="stats-grid traveller-stats-grid">
+        <StatCard icon={<CalendarDays size={19} strokeWidth={1.8} />} label="Upcoming trips" value={loading ? '—' : upcoming.length} note="Your next journeys" tone="blue" animate actionLabel="Plan a trip" actionTo="/packages" />
+        <StatCard icon={<CircleCheck size={19} strokeWidth={1.8} />} label="Bookings confirmed" value={loading ? '—' : bookings.filter((item) => item.status === 'confirmed').length} note="Ready for take-off" tone="green" animate actionLabel="View bookings" actionTo="/customer/bookings" />
+        <StatCard icon={<Star size={19} strokeWidth={1.8} />} label="Total reviews" value={reviewsLoading || reviewsError ? '—' : reviews.length} note="Stories you have shared" tone="orange" animate actionLabel="My reviews" actionTo="/customer/reviews" />
+        <StatCard icon={<Heart size={19} strokeWidth={1.8} />} label="Wishlist items" value={wishlistLoading || wishlistError ? '—' : wishlist.length} note="Places to dream about" tone="purple" animate actionLabel="Open wishlist" actionTo="/customer/wishlist" />
       </div>
+      <UpcomingTrips trips={upcoming} loading={loading} />
+      <DestinationExplorer destinations={destinations} loading={destinationsLoading} error={destinationsError} refresh={refreshDestinations} />
+      <TravelInspiration packages={packages} destinations={destinations} loading={packagesLoading} error={packagesError} refresh={refreshPackages} />
       <section className="dashboard-panel table-panel"><div className="panel-heading"><div><span className="eyebrow">THE PAPER TRAIL</span><h2>Recent bookings</h2></div><Link to="/customer/bookings">Booking history ↗</Link></div><DataTable columns={[{ key: 'id', label: 'REFERENCE', render: (row) => <strong className="table-id">{row.id?.slice(-8).toUpperCase()}</strong> }, { key: 'package_title', label: 'JOURNEY' }, { key: 'travel_date', label: 'TRAVEL DATE', render: (row) => shortDate(row.travel_date) }, { key: 'total', label: 'TOTAL', render: (row) => money(row.total) }, { key: 'status', label: 'STATUS', render: (row) => <StatusBadge status={row.status} /> }]} rows={bookings.slice(0, 5)} emptyTitle="No bookings just yet" emptyMessage="When you find your next escape, the details will show up here." /></section>
     </div>
   );
@@ -92,7 +115,33 @@ export function GuideDashboard() {
   const active = tours.filter((tour) => ['confirmed', 'ongoing'].includes(tour.status));
   const today = new Date().toISOString().slice(0, 10);
   const todayTours = active.filter((tour) => tour.travel_date === today);
-  return <div className="dashboard-page"><PageHeading eyebrow="YOUR FIELD NOTES" title={`Hello, ${profile?.name?.split(' ')[0] || 'guide'}.`} description="A clear view of the people and places you’re guiding next." />{error && <ErrorState message={error} onRetry={refresh} />}<div className="stats-grid"><StatCard icon="▣" label="Today's tours" value={todayTours.length} tone="orange" /><StatCard icon="⌖" label="Upcoming journeys" value={active.length} tone="blue" /><StatCard icon="✓" label="Completed tours" value={tours.filter((tour) => tour.status === 'completed').length} tone="green" /></div><section className="dashboard-panel table-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR UPCOMING DAYS</span><h2>Assigned tours</h2></div><Link to="/guide/tours">All tours ↗</Link></div>{loading ? <Loading /> : <DataTable columns={[{ key: 'travel_date', label: 'DATE', render: (row) => shortDate(row.travel_date) }, { key: 'package_title', label: 'EXPERIENCE' }, { key: 'customer_name', label: 'TRAVELER' }, { key: 'customer_phone', label: 'CONTACT' }, { key: 'status', label: 'STATUS', render: (row) => <StatusBadge status={row.status} /> }]} rows={active} emptyTitle="A little breathing room" emptyMessage="New tour assignments will appear here." />}</section></div>;
+  return (
+    <div className="dashboard-page">
+      <DashboardWelcome
+        role="guide"
+        eyebrow="YOUR FIELD NOTES"
+        title={`Hello, ${profile?.name?.split(' ')[0] || 'guide'}.`}
+        description="A clear view of the people and places you’re guiding next."
+        action={<Link className="button button-primary" to="/guide/tours">View assigned tours ↗</Link>}
+      />
+      {error && <ErrorState message={error} onRetry={refresh} />}
+      <div className="stats-grid">
+        <StatCard icon="▣" label="Today's tours" value={todayTours.length} tone="orange" />
+        <StatCard icon="⌖" label="Upcoming journeys" value={active.length} tone="blue" />
+        <StatCard icon="✓" label="Completed tours" value={tours.filter((tour) => tour.status === 'completed').length} tone="green" />
+      </div>
+      <section className="dashboard-panel table-panel">
+        <div className="panel-heading"><div><span className="eyebrow">YOUR UPCOMING DAYS</span><h2>Assigned tours</h2></div><Link to="/guide/tours">All tours ↗</Link></div>
+        {loading ? <Loading /> : <DataTable columns={[
+          { key: 'travel_date', label: 'DATE', render: (row) => shortDate(row.travel_date) },
+          { key: 'package_title', label: 'EXPERIENCE' },
+          { key: 'customer_name', label: 'TRAVELER' },
+          { key: 'customer_phone', label: 'CONTACT' },
+          { key: 'status', label: 'STATUS', render: (row) => <StatusBadge status={row.status} /> }
+        ]} rows={active} emptyTitle="A little breathing room" emptyMessage="New tour assignments will appear here." />}
+      </section>
+    </div>
+  );
 }
 
 export function GuideToursPage() {
@@ -116,7 +165,53 @@ export function AdminDashboard() {
   const stats = data?.stats || {};
   const bars = data?.monthlyBookings || [];
   const max = Math.max(1, ...bars.map((item) => Number(item.bookings)));
-  return <div className="dashboard-page"><PageHeading eyebrow="THE BIG PICTURE, AT A GLANCE" title="Good morning, admin." description="Here’s how things are moving across your travel business today." action={<Link className="button button-primary" to="/admin/packages">+ Add a package</Link>} />{error && <ErrorState message={error} onRetry={refresh} />}<div className="stats-grid"><StatCard icon="▣" label="Total bookings" value={loading ? '—' : stats.total_bookings ?? 0} note="All-time reservations" tone="blue" /><StatCard icon="⌖" label="Active tours" value={loading ? '—' : stats.active_tours ?? 0} note="Confirmed and underway" tone="green" /><StatCard icon="₹" label="Revenue received" value={loading ? '—' : money(stats.total_revenue)} note="Successful payments" tone="orange" /><StatCard icon="♙" label="Travelers" value={loading ? '—' : stats.registered_customers ?? 0} note={`${stats.pending_payments || 0} pending payments`} tone="purple" /></div><div className="admin-dash-grid"><section className="dashboard-panel chart-panel"><div className="panel-heading"><div><span className="eyebrow">A YEAR IN THE MAKING</span><h2>Booking rhythm</h2></div><span className="chart-period">Last 12 months</span></div>{loading ? <Loading /> : bars.length ? <div className="bar-chart">{bars.map((item) => <div className="chart-column" key={item.month}><div className="chart-bar-wrap"><span className="chart-tooltip">{item.bookings} trips</span><i style={{ height: `${Math.max(7, Number(item.bookings) / max * 100)}%` }} /></div><small>{new Date(`${item.month}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'short' })}</small></div>)}</div> : <EmptyState title="Your story starts with the first booking" message="Booking trends will show up here as your business grows." />}</section><section className="dashboard-panel quick-actions-panel"><span className="eyebrow">MAKE A LITTLE PROGRESS</span><h2>Quick actions</h2><Link to="/admin/destinations"><span className="quick-icon">⌖</span><span><strong>Add destination</strong><small>Give travelers somewhere to dream about</small></span><i>↗</i></Link><Link to="/admin/packages"><span className="quick-icon">✧</span><span><strong>Create a package</strong><small>Build the next memorable escape</small></span><i>↗</i></Link><Link to="/admin/bookings"><span className="quick-icon">▣</span><span><strong>Review bookings</strong><small>Keep every journey moving</small></span><i>↗</i></Link><Link to="/admin/reports"><span className="quick-icon">▥</span><span><strong>View reports</strong><small>See the bigger picture</small></span><i>↗</i></Link></section></div><section className="dashboard-panel table-panel"><div className="panel-heading"><div><span className="eyebrow">JUST CAME IN</span><h2>Recent bookings</h2></div><Link to="/admin/bookings">All bookings ↗</Link></div><DataTable columns={[{ key: 'id', label: 'REFERENCE', render: (row) => <strong className="table-id">{String(row.id).slice(-8).toUpperCase()}</strong> }, { key: 'customer', label: 'TRAVELER' }, { key: 'package', label: 'EXPERIENCE' }, { key: 'travel_date', label: 'TRAVEL DATE', render: (row) => shortDate(row.travel_date) }, { key: 'amount', label: 'AMOUNT', render: (row) => money(row.amount) }, { key: 'status', label: 'STATUS', render: (row) => <StatusBadge status={row.status} /> }]} rows={data?.recentBookings || []} emptyTitle="Your first booking is a good one" emptyMessage="New customer bookings will show up here." /></section></div>;
+  return (
+    <div className="dashboard-page">
+      <DashboardWelcome
+        role="admin"
+        eyebrow="THE BIG PICTURE, AT A GLANCE"
+        title="Good morning, admin."
+        description="Here’s how things are moving across your travel business today."
+        action={<Link className="button button-primary" to="/admin/packages">+ Add a package</Link>}
+      />
+      {error && <ErrorState message={error} onRetry={refresh} />}
+      <div className="stats-grid">
+        <StatCard icon="▣" label="Total bookings" value={loading ? '—' : stats.total_bookings ?? 0} note="All-time reservations" tone="blue" />
+        <StatCard icon="⌖" label="Active tours" value={loading ? '—' : stats.active_tours ?? 0} note="Confirmed and underway" tone="green" />
+        <StatCard icon="₹" label="Revenue received" value={loading ? '—' : money(stats.total_revenue)} note="Successful payments" tone="orange" />
+        <StatCard icon="♙" label="Travelers" value={loading ? '—' : stats.registered_customers ?? 0} note={`${stats.pending_payments || 0} pending payments`} tone="purple" />
+      </div>
+      <div className="admin-dash-grid">
+        <section className="dashboard-panel chart-panel">
+          <div className="panel-heading"><div><span className="eyebrow">A YEAR IN THE MAKING</span><h2>Booking rhythm</h2></div><span className="chart-period">Last 12 months</span></div>
+          {loading ? <Loading /> : bars.length ? <div className="bar-chart">{bars.map((item) => (
+            <div className="chart-column" key={item.month}>
+              <div className="chart-bar-wrap"><span className="chart-tooltip">{item.bookings} trips</span><i style={{ height: `${Math.max(7, Number(item.bookings) / max * 100)}%` }} /></div>
+              <small>{new Date(`${item.month}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'short' })}</small>
+            </div>
+          ))}</div> : <EmptyState title="Your story starts with the first booking" message="Booking trends will show up here as your business grows." />}
+        </section>
+        <section className="dashboard-panel quick-actions-panel">
+          <span className="eyebrow">MAKE A LITTLE PROGRESS</span><h2>Quick actions</h2>
+          <Link to="/admin/destinations"><span className="quick-icon">⌖</span><span><strong>Add destination</strong><small>Give travelers somewhere to dream about</small></span><i>↗</i></Link>
+          <Link to="/admin/packages"><span className="quick-icon">✧</span><span><strong>Create a package</strong><small>Build the next memorable escape</small></span><i>↗</i></Link>
+          <Link to="/admin/bookings"><span className="quick-icon">▣</span><span><strong>Review bookings</strong><small>Keep every journey moving</small></span><i>↗</i></Link>
+          <Link to="/admin/reports"><span className="quick-icon">▥</span><span><strong>View reports</strong><small>See the bigger picture</small></span><i>↗</i></Link>
+        </section>
+      </div>
+      <section className="dashboard-panel table-panel">
+        <div className="panel-heading"><div><span className="eyebrow">JUST CAME IN</span><h2>Recent bookings</h2></div><Link to="/admin/bookings">All bookings ↗</Link></div>
+        <DataTable columns={[
+          { key: 'id', label: 'REFERENCE', render: (row) => <strong className="table-id">{String(row.id).slice(-8).toUpperCase()}</strong> },
+          { key: 'customer', label: 'TRAVELER' },
+          { key: 'package', label: 'EXPERIENCE' },
+          { key: 'travel_date', label: 'TRAVEL DATE', render: (row) => shortDate(row.travel_date) },
+          { key: 'amount', label: 'AMOUNT', render: (row) => money(row.amount) },
+          { key: 'status', label: 'STATUS', render: (row) => <StatusBadge status={row.status} /> }
+        ]} rows={data?.recentBookings || []} emptyTitle="Your first booking is a good one" emptyMessage="New customer bookings will show up here." />
+      </section>
+    </div>
+  );
 }
 
 const resourceConfig = {

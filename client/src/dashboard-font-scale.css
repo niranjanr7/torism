@@ -1,0 +1,235 @@
+/* 1.2x dashboard typography overrides; navigation icon glyphs keep their existing size. */
+.dashboard-shell {
+    font-size: 120%
+}
+.dashboard-shell .eyebrow, .dashboard-shell .hero-kicker, .dashboard-shell .hero-input-copy small, .dashboard-shell .hero-trust, .dashboard-shell .destination-price, .dashboard-shell .package-location, .dashboard-shell .package-meta, .dashboard-shell .package-card-bottom small, .dashboard-shell .listing-footnote, .dashboard-shell .booking-form label, .dashboard-shell .auth-card > label, .dashboard-shell .contact-form label, .dashboard-shell .profile-fields label, .dashboard-shell .modal-fields label, .dashboard-shell .price-summary, .dashboard-shell .auth-options, .dashboard-shell .remember-check, .dashboard-shell .sidebar-help a, .dashboard-shell .breadcrumb, .dashboard-shell .topbar-user strong, .dashboard-shell .next-trip-copy p, .dashboard-shell .recommendation-panel p, .dashboard-shell .recommendation-panel .button, .dashboard-shell .data-table td, .dashboard-shell .table-id, .dashboard-shell .quick-actions-panel strong, .dashboard-shell .filter-pills button, .dashboard-shell .notification-item p, .dashboard-shell .empty-state p, .dashboard-shell .profile-summary p, .dashboard-shell .rank-row > span, .dashboard-shell .rank-row strong, .dashboard-shell .availability-note p, .dashboard-shell .review-form > label, .dashboard-shell .budget-trip-fields label, .dashboard-shell .budget-table-row > strong, .dashboard-shell .budget-variance, .dashboard-shell .budget-table-total, .dashboard-shell .budget-empty-suggestions, .dashboard-shell .dashboard-welcome .button-primary, .dashboard-shell .dashboard-welcome-art-card strong, .dashboard-shell .traveller-destination-search input, .dashboard-shell .traveller-search-results strong, .dashboard-shell .traveller-hero-secondary, .dashboard-shell .traveller-stats-grid .stat-label, .dashboard-shell .traveller-section-heading p, .dashboard-shell .upcoming-trip-meta strong, .dashboard-shell .destination-map-detail-copy p, .dashboard-shell .inspiration-card-copy > span {
+    font-size: 12px
+}
+.dashboard-shell .button, .dashboard-shell .section-heading p, .dashboard-shell .story-copy > p, .dashboard-shell .page-heading p, .dashboard-shell .page-description, .dashboard-shell .destination-story > div > p, .dashboard-shell .success-page > p, .dashboard-shell .auth-visual-copy p, .dashboard-shell .editorial-body p, .dashboard-shell .contact-page > div > p, .dashboard-shell .state-page p, .dashboard-shell .quick-actions-panel > a > i, .dashboard-shell .booking-row-price strong, .dashboard-shell .budget-table-row > strong i, .dashboard-shell .budget-suggestion h3, .dashboard-shell .budget-suggestion-price strong, .dashboard-shell .dashboard-welcome-art-card > i, .dashboard-shell .traveller-hero-sticker span {
+    font-size: 15.6px
+}
+.dashboard-shell .button-small, .dashboard-shell .text-link, .dashboard-shell .public-nav, .dashboard-shell .hero-input-copy input, .dashboard-shell .story-stamp > span:first-child, .dashboard-shell .avatar, .dashboard-shell .quote-stars, .dashboard-shell .newsletter-section p, .dashboard-shell .details-cover-content > p, .dashboard-shell .detail-section p, .dashboard-shell .auth-card > p, .dashboard-shell .contact-detail strong, .dashboard-shell .contact-success p, .dashboard-shell .traveller-hero-copy > p {
+    font-size: 14.4px
+}
+.dashboard-shell .brand, .dashboard-shell .brand-mark, .dashboard-shell .hero-search-field > span:first-child, .dashboard-shell .traveller-section-heading h2 {
+    font-size: 26.4px
+}
+.dashboard-shell .brand small, .dashboard-shell .budget-suggestion .eyebrow, .dashboard-shell .dashboard-welcome-art-card small, .dashboard-shell .traveller-hero-photo-copy small, .dashboard-shell .traveller-hero-sticker, .dashboard-shell .map-not-to-scale, .dashboard-shell .travel-tip-card-copy > small, .dashboard-shell .travel-tip-card-copy > span > span > i {
+    font-size: 8.4px
+}
+.dashboard-shell .mobile-menu-button {
+    font-size: 31.2px
+}
+.dashboard-shell .hero-copy h1 {
+    font-size: clamp(55.2px, 7.2vw, 93.6px)
+}
+.dashboard-shell .hero-copy > p, .dashboard-shell .story-stat-row strong span, .dashboard-shell .chevron, .dashboard-shell .stat-icon, .dashboard-shell .review-moderation-card p, .dashboard-shell .upcoming-trip-content h3 {
+    font-size: 18px
+}
+.dashboard-shell .mini-avatars span, .dashboard-shell .destination-country, .dashboard-shell .package-category, .dashboard-shell .price-caption, .dashboard-shell .story-stat-row small, .dashboard-shell .quote-person small, .dashboard-shell .newsletter-form small, .dashboard-shell .footer-bottom, .dashboard-shell .itinerary-day, .dashboard-shell .price-summary span:last-of-type, .dashboard-shell .secure-note, .dashboard-shell .auth-divider, .dashboard-shell .auth-note, .dashboard-shell .contact-form > small, .dashboard-shell .sidebar-help small, .dashboard-shell .back-to-site, .dashboard-shell .dashboard-page > .page-heading .eyebrow, .dashboard-shell .stat-label, .dashboard-shell .panel-heading > a, .dashboard-shell .next-trip-meta, .dashboard-shell .table-actions button, .dashboard-shell .table-actions select, .dashboard-shell .chart-period, .dashboard-shell .booking-row-main p, .dashboard-shell .booking-row-price, .dashboard-shell .guide-date-tile span, .dashboard-shell .state-card p, .dashboard-shell .review-moderation-card small, .dashboard-shell .profile-fields label, .dashboard-shell .profile-form-bottom small, .dashboard-shell .rank-row small, .dashboard-shell .availability-note > small, .dashboard-shell .modal-fields label, .dashboard-shell .form-help, .dashboard-shell .budget-save-note, .dashboard-shell .budget-currency, .dashboard-shell .budget-footnote, .dashboard-shell .budget-recommendation-note, .dashboard-shell .budget-quote-rate, .dashboard-shell .budget-quote-total, .dashboard-shell .budget-quote-discount, .dashboard-shell .budget-quote-comparison, .dashboard-shell .budget-quote-note, .dashboard-shell .budget-quote-warning, .dashboard-shell .budget-progress-label, .dashboard-shell .budget-remaining, .dashboard-shell .budget-actual-total, .dashboard-shell .budget-selected-destination, .dashboard-shell .budget-suggestion p, .dashboard-shell .dashboard-welcome-eyebrow, .dashboard-shell .traveller-hero-kicker, .dashboard-shell .traveller-search-empty, .dashboard-shell .traveller-stats-grid .stat-card > small, .dashboard-shell .traveller-stats-grid .stat-action, .dashboard-shell .upcoming-trip-date, .dashboard-shell .upcoming-trip-location, .dashboard-shell .upcoming-trip-meta, .dashboard-shell .upcoming-trip-link, .dashboard-shell .destination-map-detail-copy .text-link, .dashboard-shell .inspiration-card-copy > small, .dashboard-shell .travel-quote-copy > a, .dashboard-shell .travel-tip-card-copy > span > span > strong {
+    font-size: 10.8px
+}
+.dashboard-shell .hero-side-note, .dashboard-shell .hero-bottom, .dashboard-shell .story-photo-label, .dashboard-shell .destination-facts small, .dashboard-shell .auth-photo-caption, .dashboard-shell .contact-detail small, .dashboard-shell .sidebar-section-label, .dashboard-shell .topbar-user small, .dashboard-shell .stat-card > small, .dashboard-shell .panel-heading .eyebrow, .dashboard-shell .dashboard-panel > .eyebrow, .dashboard-shell .next-trip-copy .eyebrow, .dashboard-shell .data-table th, .dashboard-shell .status-badge, .dashboard-shell .chart-column small, .dashboard-shell .chart-tooltip, .dashboard-shell .quick-actions-panel small, .dashboard-shell .booking-row-main .eyebrow, .dashboard-shell .notification-item small, .dashboard-shell .review-moderation-card .eyebrow, .dashboard-shell .modal-fields label small, .dashboard-shell .budget-table-head, .dashboard-shell .budget-quote-comparison small, .dashboard-shell .budget-suggestion-price small, .dashboard-shell .traveller-search-results small, .dashboard-shell .traveller-section-heading .eyebrow, .dashboard-shell .upcoming-trip-booking-link, .dashboard-shell .map-label, .dashboard-shell .destination-map-detail-image span, .dashboard-shell .destination-map-detail-copy .eyebrow, .dashboard-shell .inspiration-card-category, .dashboard-shell .inspiration-card-copy > span i, .dashboard-shell .travel-quote-copy > .eyebrow {
+    font-size: 9.6px
+}
+.dashboard-shell .scroll-mark, .dashboard-shell .destination-arrow, .dashboard-shell .round-arrow, .dashboard-shell .budget-quote-comparison strong {
+    font-size: 19.2px
+}
+.dashboard-shell .section-heading h2 {
+    font-size: clamp(32.4px, 3.84vw, 46.8px)
+}
+.dashboard-shell .destination-card h3, .dashboard-shell .traveller-stats-grid .stat-card > strong {
+    font-size: 32.4px
+}
+.dashboard-shell .destination-card-copy > span:last-child, .dashboard-shell .quote-person strong, .dashboard-shell .footer-main > div, .dashboard-shell .footer-main > div > strong, .dashboard-shell .listing-tools select, .dashboard-shell .listing-tools > input, .dashboard-shell .search-control input, .dashboard-shell .destination-facts strong, .dashboard-shell .back-link, .dashboard-shell .detail-highlights, .dashboard-shell .highlight-list span, .dashboard-shell .booking-price small, .dashboard-shell .booking-panel-note, .dashboard-shell .booking-form input, .dashboard-shell .auth-card input:not([type=checkbox]), .dashboard-shell .contact-form input, .dashboard-shell .contact-form textarea, .dashboard-shell .profile-fields input, .dashboard-shell .profile-fields textarea, .dashboard-shell .modal-fields input, .dashboard-shell .modal-fields select, .dashboard-shell .modal-fields textarea, .dashboard-shell .success-card > div, .dashboard-shell .auth-switch, .dashboard-shell .auth-back-link, .dashboard-shell .form-alert, .dashboard-shell .form-success, .dashboard-shell .dashboard-nav-link, .dashboard-shell .sidebar-help strong, .dashboard-shell .dashboard-page > .page-heading p, .dashboard-shell .notification-item strong, .dashboard-shell .state-card strong, .dashboard-shell .loading-state, .dashboard-shell .review-form select, .dashboard-shell .review-form textarea, .dashboard-shell .budget-trip-fields input, .dashboard-shell .budget-trip-fields select, .dashboard-shell .budget-table-row input, .dashboard-shell .budget-input-wrap, .dashboard-shell .budget-progress-label strong, .dashboard-shell .dashboard-welcome-copy > p, .dashboard-shell .traveller-hero-actions .button {
+    font-size: 13.2px
+}
+.dashboard-shell .wishlist-toggle, .dashboard-shell .package-card-bottom strong {
+    font-size: 22.8px
+}
+.dashboard-shell .package-title h3, .dashboard-shell .detail-section h3, .dashboard-shell .next-trip-copy h3, .dashboard-shell .empty-icon, .dashboard-shell .budget-summary h2, .dashboard-shell .dashboard-welcome-art-card > span {
+    font-size: 21.6px
+}
+.dashboard-shell .story-stamp strong, .dashboard-shell .topbar-icon, .dashboard-shell .panel-heading h2, .dashboard-shell .dashboard-panel h2, .dashboard-shell .sparkle-two, .dashboard-shell .inspiration-card-copy > strong {
+    font-size: 20.4px
+}
+.dashboard-shell .story-stamp > span:last-child, .dashboard-shell .search-control > span, .dashboard-shell .success-reference, .dashboard-shell .guide-date-tile strong, .dashboard-shell .profile-large-avatar, .dashboard-shell .budget-quote-total strong {
+    font-size: 25.2px
+}
+.dashboard-shell .story-copy h2 {
+    font-size: clamp(38.4px, 4.8vw, 58.8px)
+}
+.dashboard-shell .story-stat-row strong, .dashboard-shell .recommendation-panel h2 {
+    font-size: 30px
+}
+.dashboard-shell .quote-mark {
+    font-size: 103.2px
+}
+.dashboard-shell .quote-inner blockquote {
+    font-size: clamp(26.4px, 3.6vw, 39.6px)
+}
+.dashboard-shell .newsletter-section h2 {
+    font-size: 42px
+}
+.dashboard-shell .page-heading h1 {
+    font-size: clamp(38.4px, 5.04vw, 58.8px)
+}
+.dashboard-shell .destination-story h2 {
+    font-size: clamp(34.8px, 4.8vw, 51.6px)
+}
+.dashboard-shell .details-cover h1 {
+    font-size: clamp(50.4px, 7.2vw, 86.4px)
+}
+.dashboard-shell .detail-section h2, .dashboard-shell .success-check, .dashboard-shell .stat-card > strong {
+    font-size: 28.8px
+}
+.dashboard-shell .itinerary-item h3, .dashboard-shell .editorial-hero p, .dashboard-shell .booking-row-main h3, .dashboard-shell .empty-state h3, .dashboard-shell .traveller-hero-photo-copy strong {
+    font-size: 16.8px
+}
+.dashboard-shell .booking-price {
+    font-size: 36px
+}
+.dashboard-shell .form-error {
+    font-size: 13.2px !important
+}
+.dashboard-shell .success-page h1 {
+    font-size: clamp(45.6px, 7.2vw, 74.4px)
+}
+.dashboard-shell .auth-visual-copy h2 {
+    font-size: clamp(50.4px, 6vw, 72px)
+}
+.dashboard-shell .auth-card h1 {
+    font-size: 39.6px
+}
+.dashboard-shell .editorial-hero h1 {
+    font-size: clamp(50.4px, 7.2vw, 84px)
+}
+.dashboard-shell .editorial-body h2 {
+    font-size: 34.8px
+}
+.dashboard-shell .contact-page h1 {
+    font-size: clamp(50.4px, 7.2vw, 78px)
+}
+.dashboard-shell .state-page h1 {
+    font-size: clamp(45.6px, 7.2vw, 73.2px)
+}
+.dashboard-shell .dashboard-page > .page-heading h1 {
+    font-size: clamp(33.6px, 3.6vw, 44.4px)
+}
+.dashboard-shell .recommendation-shapes span:first-child {
+    font-size: 176.4px
+}
+.dashboard-shell .recommendation-shapes span:last-child {
+    font-size: 66px
+}
+.dashboard-shell .modal-close, .dashboard-shell .budget-quote-rate strong, .dashboard-shell .budget-actual-total strong, .dashboard-shell .destination-map-detail-copy h3 {
+    font-size: 24px
+}
+@media (max-width: 800px) {
+    .dashboard-shell .hero-copy h1 {
+        font-size: clamp(55.2px, 10.8vw, 81.6px)
+    }
+    .dashboard-shell .story-stamp strong {
+        font-size: 15.6px
+    }
+    .dashboard-shell .story-copy h2 {
+        font-size: 40.8px
+    }
+    .dashboard-shell .story-stat-row strong {
+        font-size: 25.2px
+    }
+    .dashboard-shell .auth-visual-copy h2 {
+        font-size: 50.4px
+    }
+}
+@media (max-width: 560px) {
+    .dashboard-shell .brand {
+        font-size: 22.8px
+    }
+    .dashboard-shell .hero-copy h1, .dashboard-shell .contact-page h1 {
+        font-size: 58.8px
+    }
+    .dashboard-shell .hero-copy > p {
+        font-size: 15.6px
+    }
+    .dashboard-shell .hero-trust, .dashboard-shell .detail-highlights, .dashboard-shell .filter-pills button {
+        font-size: 10.8px
+    }
+    .dashboard-shell .section-heading h2 {
+        font-size: 34.8px
+    }
+    .dashboard-shell .story-copy h2 {
+        font-size: 46.8px
+    }
+    .dashboard-shell .story-stat-row small, .dashboard-shell .footer-bottom, .dashboard-shell .notification-item > .text-link, .dashboard-shell .traveller-stats-grid .stat-action, .dashboard-shell .traveller-stats-grid .stat-card > small {
+        font-size: 9.6px
+    }
+    .dashboard-shell .quote-inner blockquote, .dashboard-shell .traveller-stats-grid .stat-card > strong {
+        font-size: 27.6px
+    }
+    .dashboard-shell .newsletter-section h2, .dashboard-shell .traveller-hero h1 {
+        font-size: 37.2px
+    }
+    .dashboard-shell .page-heading h1 {
+        font-size: 42px
+    }
+    .dashboard-shell .details-cover h1, .dashboard-shell .editorial-hero h1 {
+        font-size: 51.6px
+    }
+    .dashboard-shell .auth-card h1 {
+        font-size: 36px
+    }
+    .dashboard-shell .editorial-body h2 {
+        font-size: 30px
+    }
+    .dashboard-shell .sidebar-toggle {
+        font-size: 21.6px
+    }
+    .dashboard-shell .dashboard-page > .page-heading h1 {
+        font-size: 33.6px
+    }
+    .dashboard-shell .stat-card > strong {
+        font-size: 25.2px
+    }
+    .dashboard-shell .booking-row-main h3 {
+        font-size: 14.4px
+    }
+    .dashboard-shell .report-actions .button, .dashboard-shell .traveller-hero-copy > p {
+        font-size: 12px
+    }
+    .dashboard-shell .traveller-hero-photo-copy small, .dashboard-shell .traveller-hero-sticker {
+        font-size: 7.2px
+    }
+    .dashboard-shell .traveller-hero-photo-copy strong {
+        font-size: 13.2px
+    }
+    .dashboard-shell .traveller-section-heading h2 {
+        font-size: 24px
+    }
+}
+@media (max-width: 520px) {
+    .dashboard-shell .budget-table-row > strong {
+        font-size: 10.8px
+    }
+    .dashboard-shell .budget-table-row input, .dashboard-shell .dashboard-welcome-copy > p {
+        font-size: 12px
+    }
+    .dashboard-shell .budget-save-note, .dashboard-shell .budget-currency {
+        font-size: 9.6px
+    }
+    .dashboard-shell .dashboard-welcome h1 {
+        font-size: 32.4px
+    }
+}
+.dashboard-shell .dashboard-welcome h1 {
+    font-size: clamp(32.4px, 3.6vw, 45.6px)
+}
+.dashboard-shell .sparkle-one {
+    font-size: 27.6px
+}
+.dashboard-shell .traveller-hero h1 {
+    font-size: clamp(36px, 3.84vw, 51.6px)
+}
+.dashboard-shell .travel-quote-copy h3 {
+    font-size: clamp(20.4px, 2.64vw, 28.8px)
+}
