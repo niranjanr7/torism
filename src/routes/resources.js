@@ -69,6 +69,8 @@ const resources = {
 
 const router = Router();
 
+router.post('/guides/account', authenticate, allowRoles(...adminOnly), createGuideAccount);
+
 for (const [path, resource] of Object.entries(resources)) {
   const readRoles = resource.public ? null : (resource.readRoles || adminOnly);
   const base = `/${path}`;
@@ -115,8 +117,23 @@ function list(resource) {
       records.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
       const total = records.length;
       const offset = (page - 1) * limit;
+      let data = records.slice(offset, offset + limit);
+      if (resource.collection === 'guides' && req.user.role === 'admin') {
+        data = await Promise.all(data.map(async (guide) => {
+          const userSnapshot = guide.user_id
+            ? await db.collection('users').doc(guide.user_id).get()
+            : null;
+          const user = userSnapshot ? documentData(userSnapshot) : null;
+          return {
+            ...guide,
+            name: user?.name || '',
+            email: user?.email || '',
+            phone: user?.phone || ''
+          };
+        }));
+      }
       res.json({
-        data: records.slice(offset, offset + limit),
+        data,
         pagination: { page, limit, total }
       });
     } catch (error) {
@@ -197,6 +214,99 @@ async function createUser(body) {
     if (createdUser) await auth.deleteUser(createdUser.uid);
     throw error;
   }
+}
+
+async function createGuideAccount(req, res, next) {
+  const {
+    name,
+    email,
+    password,
+    phone = '',
+    languages = [],
+    expertise = '',
+    experience_years = 0,
+    employment_type = 'full_time',
+    fee = 0
+  } = req.body || {};
+  if (typeof name !== 'string' || !name.trim() ||
+      typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      typeof password !== 'string' || password.length < 8 ||
+      (phone !== undefined && typeof phone !== 'string') ||
+      !Array.isArray(languages) || !languages.every((language) => typeof language === 'string') ||
+      typeof expertise !== 'string' ||
+      typeof experience_years !== 'number' || !Number.isFinite(experience_years) || experience_years < 0 ||
+      !['full_time', 'part_time', 'contract'].includes(employment_type) ||
+      typeof fee !== 'number' || !Number.isFinite(fee) || fee < 0) {
+    return next(new HttpError(400, 'Provide a name, valid email, password (8+ characters), and valid guide details'));
+  }
+
+  let createdUser;
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedName = name.trim();
+  let guideProfile;
+  try {
+    createdUser = await auth.createUser({
+      displayName: normalizedName,
+      email: normalizedEmail,
+      password
+    });
+    await auth.setCustomUserClaims(createdUser.uid, { role: 'guide' });
+
+    const userProfileRef = db.collection('users').doc(createdUser.uid);
+    const guideRef = db.collection('guides').doc(createdUser.uid);
+    const timestamp = FieldValue.serverTimestamp();
+    const batch = db.batch();
+    batch.set(userProfileRef, {
+      uid: createdUser.uid,
+      name: normalizedName,
+      email: createdUser.email,
+      phone: phone.trim(),
+      role: 'guide',
+      status: 'active',
+      photoURL: '',
+      kyc_status: 'unverified',
+      created_at: timestamp,
+      updated_at: timestamp,
+      createdAt: timestamp,
+      updatedAt: timestamp
+    });
+    batch.set(guideRef, {
+      user_id: createdUser.uid,
+      languages: languages.map((language) => language.trim()).filter(Boolean),
+      expertise: expertise.trim(),
+      experience_years,
+      employment_type,
+      fee,
+      availability: 'free',
+      created_at: timestamp,
+      updated_at: timestamp
+    });
+    await batch.commit();
+
+    guideProfile = {
+      id: guideRef.id,
+      user_id: createdUser.uid,
+      name: normalizedName,
+      email: createdUser.email,
+      phone: phone.trim(),
+      languages: languages.map((language) => language.trim()).filter(Boolean),
+      expertise: expertise.trim(),
+      experience_years,
+      employment_type,
+      fee,
+      availability: 'free'
+    };
+  } catch (error) {
+    if (createdUser) {
+      try {
+        await auth.deleteUser(createdUser.uid);
+      } catch (cleanupError) {
+        console.error('Failed to clean up incomplete guide account:', cleanupError);
+      }
+    }
+    return next(error);
+  }
+  res.status(201).json({ data: guideProfile });
 }
 
 function update(resource) {

@@ -11,7 +11,7 @@ import { destinationName, imageUrl, money, shortDate } from './utils';
 import { uploadImage } from './upload';
 import BudgetCalculator from './pages/customer/BudgetCalculator';
 import {
-  DestinationExplorer, TravelInspiration, TravellerHero, UpcomingTrips
+  AssignedGuideContact, DestinationExplorer, TravelInspiration, TravellerHero, UpcomingTrips
 } from './pages/customer/TravellerDashboardSections';
 
 export function CustomerBudgetPage() {
@@ -101,7 +101,7 @@ export function CustomerBookingsPage() {
     }
   }
 
-  return <div className="dashboard-page"><PageHeading eyebrow="YOUR TRAVEL JOURNAL" title="My bookings" description="Every journey, from the first little plan to the stories you brought home." action={<Link className="button button-primary" to="/packages">Find a trip ↗</Link>} />{message && <div className={message.startsWith('Thanks') ? 'form-success' : 'form-alert'}>{message}</div>}<div className="filter-pills">{[['all', 'All trips'], ['upcoming', 'Upcoming'], ['completed', 'Completed'], ['cancelled', 'Cancelled']].map(([value, label]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div>{loading ? <Loading /> : error ? <ErrorState message={error} onRetry={refresh} /> : rows.length ? <div className="booking-list">{rows.map((booking) => <article className="booking-row" key={booking.id}><img src={imageUrl(booking.package_image)} alt="" /><div className="booking-row-main"><span className="eyebrow">REF {booking.id?.slice(-8).toUpperCase()}</span>  <h3>{booking.package_title || 'Tourism journey'}</h3><p>{shortDate(booking.travel_date)} · {Number(booking.adults || 0) + Number(booking.children || 0)} travelers</p></div><div className="booking-row-price"><StatusBadge status={booking.status} /><strong>{money(booking.total)}</strong></div>{['pending', 'confirmed'].includes(booking.status) && <button className="button button-outline button-small" onClick={() => cancel(booking)}>Cancel</button>}{booking.status === 'completed' && <button className="button button-outline button-small" onClick={() => setReviewTarget(booking)}>Write a review</button>}</article>)}</div> : <EmptyState title="Nothing in this chapter yet" message="Your bookings will appear here when you reserve a journey." action="Explore packages" to="/packages" />}{reviewTarget && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setReviewTarget(null); }}><form className="modal-card review-form" onSubmit={submitReview}><div className="panel-heading"><div><span className="eyebrow">A NOTE FROM THE ROAD</span><h2>How was {reviewTarget.package_title || 'your journey'}?</h2></div><button type="button" className="modal-close" onClick={() => setReviewTarget(null)} aria-label="Close">×</button></div><label>Your rating<select value={reviewRating} onChange={(event) => setReviewRating(event.target.value)}>{[5, 4, 3, 2, 1].map((score) => <option key={score} value={score}>{'★'.repeat(score)} ({score}/5)</option>)}</select></label><label>Your review<textarea rows="5" required minLength="3" maxLength="4000" value={reviewComment} onChange={(event) => setReviewComment(event.target.value)} placeholder="What made this trip special?" /></label><div className="modal-actions"><button type="button" className="button button-outline" onClick={() => setReviewTarget(null)}>Maybe later</button><button className="button button-primary">Send review ↗</button></div></form></div>}</div>;
+  return <div className="dashboard-page"><PageHeading eyebrow="YOUR TRAVEL JOURNAL" title="My bookings" description="Every journey, from the first little plan to the stories you brought home." action={<Link className="button button-primary" to="/packages">Find a trip ↗</Link>} />{message && <div className={message.startsWith('Thanks') ? 'form-success' : 'form-alert'}>{message}</div>}<div className="filter-pills">{[['all', 'All trips'], ['upcoming', 'Upcoming'], ['completed', 'Completed'], ['cancelled', 'Cancelled']].map(([value, label]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div>{loading ? <Loading /> : error ? <ErrorState message={error} onRetry={refresh} /> : rows.length ? <div className="booking-list">{rows.map((booking) => <article className="booking-row" key={booking.id}><img src={imageUrl(booking.package_image)} alt="" /><div className="booking-row-main"><span className="eyebrow">REF {booking.id?.slice(-8).toUpperCase()}</span>  <h3>{booking.package_title || 'Tourism journey'}</h3><p>{shortDate(booking.travel_date)} · {Number(booking.adults || 0) + Number(booking.children || 0)} travelers</p><AssignedGuideContact guide={booking.guide} /></div><div className="booking-row-price"><StatusBadge status={booking.status} /><strong>{money(booking.total)}</strong></div>{['pending', 'confirmed'].includes(booking.status) && <button className="button button-outline button-small" onClick={() => cancel(booking)}>Cancel</button>}{booking.status === 'completed' && <button className="button button-outline button-small" onClick={() => setReviewTarget(booking)}>Write a review</button>}</article>)}</div> : <EmptyState title="Nothing in this chapter yet" message="Your bookings will appear here when you reserve a journey." action="Explore packages" to="/packages" />}{reviewTarget && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setReviewTarget(null); }}><form className="modal-card review-form" onSubmit={submitReview}><div className="panel-heading"><div><span className="eyebrow">A NOTE FROM THE ROAD</span><h2>How was {reviewTarget.package_title || 'your journey'}?</h2></div><button type="button" className="modal-close" onClick={() => setReviewTarget(null)} aria-label="Close">×</button></div><label>Your rating<select value={reviewRating} onChange={(event) => setReviewRating(event.target.value)}>{[5, 4, 3, 2, 1].map((score) => <option key={score} value={score}>{'★'.repeat(score)} ({score}/5)</option>)}</select></label><label>Your review<textarea rows="5" required minLength="3" maxLength="4000" value={reviewComment} onChange={(event) => setReviewComment(event.target.value)} placeholder="What made this trip special?" /></label><div className="modal-actions"><button type="button" className="button button-outline" onClick={() => setReviewTarget(null)}>Maybe later</button><button className="button button-primary">Send review ↗</button></div></form></div>}</div>;
 }
 
 export function WishlistPage() {
@@ -264,8 +264,22 @@ const resourceConfig = {
   },
   guides: {
     title: 'Tour guides', description: 'Meet the local experts who bring a place to life.',
-    endpoint: '/guides', fields: [
-      f('user_id', 'Firebase user ID', 'text', true), f('languages', 'Languages (JSON array)', 'textarea'),
+    endpoint: '/guides', createEndpoint: '/guides/account', createTitle: 'Create a guide account',
+    createButtonLabel: 'Create guide account',
+    columns: [
+      { key: 'name', label: 'NAME' }, { key: 'email', label: 'EMAIL' }, { key: 'phone', label: 'PHONE' },
+      { key: 'expertise', label: 'SPECIALISATION' }, { key: 'availability', label: 'AVAILABILITY' }
+    ],
+    createFields: [
+      f('name', 'Full name', 'text', true), f('email', 'Email address', 'email', true),
+      f('password', 'Initial password', 'password', true), f('phone', 'Phone number', 'tel'),
+      f('languages', 'Languages (JSON array)', 'textarea'), f('expertise', 'Specialisation'),
+      f('experience_years', 'Years of experience', 'number'),
+      f('employment_type', 'Employment type', 'select', false, ['full_time', 'part_time', 'contract']),
+      f('fee', 'Daily fee', 'number')
+    ],
+    fields: [
+      f('languages', 'Languages (JSON array)', 'textarea'),
       f('expertise', 'Specialisation'), f('experience_years', 'Years of experience', 'number'),
       f('employment_type', 'Employment type', 'select', false, ['full_time', 'part_time', 'contract']),
       f('fee', 'Daily fee', 'number'), f('availability', 'Availability', 'select', false, ['free', 'assigned', 'on_leave'])
@@ -297,6 +311,7 @@ export function AdminResourcePage({ resource }) {
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const formFields = editing ? config.fields : (config.createFields || config.fields);
   if (!config) return <EmptyState title="Page not found" message="This management page is not available." />;
 
   const columns = [...(config.columns || config.fields
@@ -337,7 +352,7 @@ export function AdminResourcePage({ resource }) {
     setSaving(true);
     setMessage('');
     try {
-      for (const field of config.fields) {
+      for (const field of formFields) {
         if (field.type === 'file') {
           const files = formData.getAll(field.name).filter((value) => value instanceof File && value.size > 0);
           if (files.length) {
@@ -354,14 +369,16 @@ export function AdminResourcePage({ resource }) {
             : value;
       }
       const endpoint = config.endpoint.split('?')[0];
-      await api(editing ? `${endpoint}/${encodeURIComponent(editing.id)}` : endpoint, {
+      await api(editing
+        ? `${endpoint}/${encodeURIComponent(editing.id)}`
+        : (config.createEndpoint || endpoint), {
         method: editing ? 'PATCH' : 'POST',
         body
       });
       setFormOpen(false);
       setEditing(null);
       refresh();
-      setMessage('Saved successfully.');
+      setMessage(resource === 'guides' && !editing ? 'Guide account created successfully.' : 'Saved successfully.');
     } catch (reason) {
       setMessage(reason.message);
     } finally {
@@ -372,9 +389,10 @@ export function AdminResourcePage({ resource }) {
   return (
     <div className="dashboard-page">
       <PageHeading eyebrow="THE DETAILS THAT MAKE IT WORK" title={config.title} description={config.description} action={!config.readOnly && <button className="button button-primary" onClick={() => { setEditing(null); setFormOpen(true); }}>+ Add new</button>} />
+      {resource === 'payments' && <aside className="payment-guidance" aria-label="Payment processing information"><span className="eyebrow">PAYMENT PROCESS</span><ul><li>A payment is created as a pending record.</li><li>Staff confirm it manually.</li><li>Refunds are processed by an administrator.</li></ul></aside>}
       {message && <div className={message.includes('successfully') ? 'form-success' : 'form-alert'}>{message}</div>}
       {loading ? <Loading /> : error ? <ErrorState message={error} onRetry={refresh} /> : <section className="dashboard-panel table-panel"><DataTable columns={[...columns, ...(config.readOnly ? [] : [{ key: 'actions', label: 'ACTIONS', render: (row) => <div className="table-actions"><button onClick={() => { setEditing(row); setFormOpen(true); }}>Edit</button><button className="danger-text" onClick={() => remove(row)}>Delete</button></div> }])]} rows={data} emptyTitle="A fresh page, ready for ideas" emptyMessage="Add your first record to get this collection started." /></section>}
-      {formOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}><form className="modal-card" onSubmit={save}><div className="panel-heading"><div><span className="eyebrow">{editing ? 'MAKE A CHANGE' : 'ADD SOMETHING GOOD'}</span><h2>{editing ? 'Edit record' : 'Create a record'}</h2></div><button type="button" className="modal-close" onClick={() => setFormOpen(false)} aria-label="Close">×</button></div><div className="modal-fields">{config.fields.map((field) => <label key={field.name}>{field.label}{field.type === 'textarea' ? <textarea name={field.name} rows="3" required={field.required} defaultValue={formatFormValue(editing?.[field.name])} /> : field.type === 'select' ? <select name={field.name} required={field.required} defaultValue={editing?.[field.name] || field.options[0]}>{field.options.map((option) => <option key={option} value={option}>{option.replaceAll('_', ' ')}</option>)}</select> : field.type === 'file' ? <><input name={field.name} type="file" accept="image/jpeg,image/png,image/webp" multiple={field.multiple} required={field.required && !editing} />{editing?.[field.name] && <small>Existing image saved. Choose files only to replace it.</small>}</> : <input name={field.name} type={field.type} required={field.required} min={field.type === 'number' ? '0' : undefined} step={field.type === 'number' ? 'any' : undefined} defaultValue={editing?.[field.name] ?? ''} />}</label>)}</div>{resource === 'packages' && <small className="form-help">Use the destination’s Firestore document ID. JSON fields accept arrays, for example [&quot;Breakfast&quot;, &quot;Local guide&quot;]. Upload JPEG, PNG or WebP images up to 5 MB.</small>}{message && <p className="form-error">{message}</p>}<div className="modal-actions"><button type="button" className="button button-outline" onClick={() => setFormOpen(false)}>Cancel</button><button className="button button-primary" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Create record'}</button></div></form></div>}
+      {formOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}><form className="modal-card" onSubmit={save}><div className="panel-heading"><div><span className="eyebrow">{editing ? 'MAKE A CHANGE' : 'ADD SOMETHING GOOD'}</span><h2>{editing ? 'Edit record' : (config.createTitle || 'Create a record')}</h2></div><button type="button" className="modal-close" onClick={() => setFormOpen(false)} aria-label="Close">×</button></div><div className="modal-fields">{formFields.map((field) => <label key={field.name}>{field.label}{field.type === 'textarea' ? <textarea name={field.name} rows="3" required={field.required} defaultValue={formatFormValue(editing?.[field.name])} /> : field.type === 'select' ? <select name={field.name} required={field.required} defaultValue={editing?.[field.name] || field.options[0]}>{field.options.map((option) => <option key={option} value={option}>{option.replaceAll('_', ' ')}</option>)}</select> : field.type === 'file' ? <><input name={field.name} type="file" accept="image/jpeg,image/png,image/webp" multiple={field.multiple} required={field.required && !editing} />{editing?.[field.name] && <small>Existing image saved. Choose files only to replace it.</small>}</> : <input name={field.name} type={field.type} required={field.required} min={field.type === 'number' ? '0' : undefined} minLength={field.name === 'password' ? 8 : undefined} autoComplete={field.name === 'password' ? 'new-password' : field.name === 'email' ? 'email' : undefined} step={field.type === 'number' ? 'any' : undefined} defaultValue={editing?.[field.name] ?? ''} />}</label>)}</div>{resource === 'packages' && <small className="form-help">Use the destination’s Firestore document ID. JSON fields accept arrays, for example [&quot;Breakfast&quot;, &quot;Local guide&quot;]. Upload JPEG, PNG or WebP images up to 5 MB.</small>}{resource === 'guides' && !editing && <small className="form-help">A Firebase account and guide ID will be created automatically. The guide signs in with this email and password. Languages should be a JSON array, for example [&quot;English&quot;, &quot;Hindi&quot;].</small>}{message && <p className="form-error">{message}</p>}<div className="modal-actions"><button type="button" className="button button-outline" onClick={() => setFormOpen(false)}>Cancel</button><button className="button button-primary" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save changes' : (config.createButtonLabel || 'Create record')}</button></div></form></div>}
     </div>
   );
 }
@@ -403,7 +421,7 @@ export function AdminBookingsPage() {
     { key: 'actions', label: 'ACTIONS', render: (row) => <div className="table-actions">
       {row.status === 'pending' && <button onClick={() => update(row, { status: 'confirmed' })}>Confirm</button>}
       {['pending', 'confirmed'].includes(row.status) && <button className="danger-text" onClick={() => update(row, { status: 'cancelled' })}>Cancel</button>}
-      {row.status === 'confirmed' && <select aria-label="Assign guide" value={row.guide_id || ''} onChange={(event) => update(row, { guide_id: event.target.value || null })}><option value="">Assign guide</option>{guides.map((guide) => <option key={guide.id} value={guide.id}>{guide.expertise || guide.user_id}</option>)}</select>}
+      {row.status === 'confirmed' && <select aria-label="Assign guide" value={row.guide_id || ''} onChange={(event) => update(row, { guide_id: event.target.value || null })}><option value="">Assign guide</option>{guides.map((guide) => <option key={guide.id} value={guide.id}>{guide.name || guide.expertise || guide.user_id}</option>)}</select>}
     </div> }
   ];
   return <div className="dashboard-page"><PageHeading eyebrow="EVERY JOURNEY IN MOTION" title="Booking management" description="Confirm plans, assign your local experts and keep travelers in the loop." />{message && <div className="form-alert">{message}</div>}{loading ? <Loading /> : error ? <ErrorState message={error} onRetry={refresh} /> : <section className="dashboard-panel table-panel"><DataTable columns={columns} rows={data} emptyTitle="No bookings to review" emptyMessage="New booking requests will appear here." /></section>}</div>;

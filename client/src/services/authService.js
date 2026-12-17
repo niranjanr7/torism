@@ -46,6 +46,9 @@ export function getAuthErrorMessage(error) {
   if (error?.code === 'profile-unavailable' || error?.code === 'auth/network-request-failed') {
     return 'We couldn’t verify your account. Check your connection and try again.';
   }
+  if (error?.code === 'auth/operation-not-allowed') {
+    return 'This sign-in provider is disabled for this Firebase project. Enable it in Firebase Console under Authentication → Sign-in method.';
+  }
   if (error?.code === 'auth/email-already-in-use') {
     return 'An account already exists for this email. Try signing in instead.';
   }

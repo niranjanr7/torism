@@ -191,6 +191,15 @@ router.patch('/:id', allowRoles('admin', 'guide'), async (req, res, next) => {
           read_status: false,
           created_at: FieldValue.serverTimestamp()
         });
+        const customerNotificationRef = db.collection('notifications').doc();
+        transaction.create(customerNotificationRef, {
+          user_id: booking.user_id,
+          title: 'Your tour guide is assigned',
+          message: `A guide has been assigned to booking ${bookingRef.id}. Open My bookings to view their details and contact them.`,
+          type: 'booking',
+          read_status: false,
+          created_at: FieldValue.serverTimestamp()
+        });
       }
       if (nextStatus !== booking.status) {
         const notificationRef = db.collection('notifications').doc();
@@ -292,17 +301,34 @@ async function authorizeBooking(user, booking) {
 }
 
 async function enrichBooking(booking) {
-  const [userSnapshot, packageSnapshot] = await Promise.all([
+  const [userSnapshot, packageSnapshot, guideSnapshot] = await Promise.all([
     db.collection('users').doc(booking.user_id).get(),
-    db.collection('packages').doc(booking.package_id).get()
+    db.collection('packages').doc(booking.package_id).get(),
+    booking.guide_id ? db.collection('guides').doc(booking.guide_id).get() : Promise.resolve(null)
   ]);
   const user = documentData(userSnapshot);
   const packageData = documentData(packageSnapshot);
+  const guideData = guideSnapshot ? documentData(guideSnapshot) : null;
+  const guideUserSnapshot = guideData?.user_id
+    ? await db.collection('users').doc(guideData.user_id).get()
+    : null;
+  const guideUser = guideUserSnapshot ? documentData(guideUserSnapshot) : null;
+  const guide = guideData ? {
+    id: guideData.id,
+    name: guideUser?.name || 'Tour guide',
+    email: guideUser?.email || '',
+    phone: guideUser?.phone || '',
+    photoURL: guideUser?.photoURL || guideUser?.avatar || '',
+    expertise: guideData.expertise || '',
+    languages: Array.isArray(guideData.languages) ? guideData.languages : [],
+    experience_years: guideData.experience_years || 0
+  } : null;
   return {
     ...booking,
     customer_name: user?.name || '',
     customer_phone: user?.phone || '',
-    package_title: packageData?.title || ''
+    package_title: packageData?.title || '',
+    guide
   };
 }
 

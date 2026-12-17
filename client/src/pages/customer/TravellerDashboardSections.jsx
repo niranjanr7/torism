@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, Clock, MapPin, Plane, Search, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Clock, Mail, MapPin, Phone, Plane, Search, Sparkles, Users } from 'lucide-react';
 import { EmptyState, ErrorState, Loading, StatusBadge } from '../../components';
 import { destinationName, imageUrl, money, shortDate } from '../../utils';
 
@@ -130,6 +130,39 @@ export function TravellerHero({ name, destinations }) {
   );
 }
 
+export function AssignedGuideContact({ guide }) {
+  if (!guide) return null;
+
+  const name = guide.name || 'Tour guide';
+  const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+  const phone = String(guide.phone || '').trim();
+  const phoneHref = phone.replace(/[^\d+*#,;]/g, '');
+  const email = String(guide.email || '').trim();
+  const languages = Array.isArray(guide.languages) ? guide.languages.filter(Boolean).join(', ') : '';
+  const details = [guide.expertise, languages, guide.experience_years ? `${guide.experience_years} years’ experience` : '']
+    .filter(Boolean)
+    .join(' · ');
+
+  return (
+    <aside className="assigned-guide-card" aria-label={`Contact your tour guide, ${name}`}>
+      <span className="assigned-guide-avatar">
+        {guide.photoURL ? <img src={guide.photoURL} alt="" /> : initials || 'G'}
+      </span>
+      <span className="assigned-guide-copy">
+        <span className="eyebrow">YOUR TOUR GUIDE</span>
+        <strong>{name}</strong>
+        {details && <small>{details}</small>}
+      </span>
+      {(phoneHref || email) && (
+        <span className="assigned-guide-actions">
+          {phoneHref && <a href={`tel:${phoneHref}`}><Phone size={13} />Call</a>}
+          {email && <a href={`mailto:${email}`}><Mail size={13} />Email</a>}
+        </span>
+      )}
+    </aside>
+  );
+}
+
 export function UpcomingTrips({ trips, loading }) {
   return (
     <section className="traveller-section">
@@ -155,6 +188,7 @@ export function UpcomingTrips({ trips, loading }) {
                   {trip.package_days && <span><Clock size={13} />{trip.package_days} days</span>}
                   <strong>{money(trip.total)}</strong>
                 </div>
+                <AssignedGuideContact guide={trip.guide} />
                 <div className="upcoming-trip-actions">
                   <Link className="upcoming-trip-link" to={trip.package_id ? `/packages/${encodeURIComponent(trip.package_id)}` : '/customer/bookings'}>
                     View itinerary <ArrowUpRight size={14} />

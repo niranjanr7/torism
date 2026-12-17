@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
+import { Globe } from 'lucide-react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from './api';
 import { useAuth } from './AuthContext';
+import { getAuthErrorMessage } from './services/authService';
 import {
   DestinationCard, EmptyState, ErrorState, Loading, PackageCard, PageHeading, SectionHeading, StatusBadge
 } from './components';
@@ -259,11 +261,12 @@ export function BookingSuccessPage() {
 }
 
 export function RegisterPage() {
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '', terms: false });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
   function update(event) {
     const { name, value, checked, type } = event.target;
     setForm((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
@@ -284,6 +287,21 @@ export function RegisterPage() {
       setBusy(false);
     }
   }
+  async function continueWithGoogle() {
+    if (!form.terms) return setError('Please accept the terms to create your account.');
+    setBusy(true);
+    setGoogleBusy(true);
+    setError('');
+    try {
+      await loginWithGoogle(true);
+      navigate('/customer/dashboard');
+    } catch (reason) {
+      setError(getAuthErrorMessage(reason));
+    } finally {
+      setGoogleBusy(false);
+      setBusy(false);
+    }
+  }
   return (
     <div className="auth-page">
       <div className="auth-visual register-visual"><div className="auth-visual-copy"><span className="eyebrow">GOOD THINGS START SOMEWHERE</span><h2>Come for the<br />place. Stay for<br /><em>the feeling.</em></h2><p>A few thoughtful details make all the difference.</p></div><span className="auth-photo-caption">UDAIPUR, RAJASTHAN · 24°35′N 73°41′E</span></div>
@@ -294,7 +312,9 @@ export function RegisterPage() {
         <label>Phone number<input name="phone" type="tel" autoComplete="tel" required value={form.phone} onChange={update} placeholder="+91 98765 43210" /></label>
         <div className="guest-controls"><label>Password<input name="password" type="password" autoComplete="new-password" minLength="8" required value={form.password} onChange={update} placeholder="8 characters or more" /></label><label>Confirm password<input name="confirm" type="password" autoComplete="new-password" required value={form.confirm} onChange={update} placeholder="One more time" /></label></div>
         <label className="remember-check terms-check"><input name="terms" type="checkbox" checked={form.terms} onChange={update} /> I agree to the terms and privacy policy.</label>
-        <button className="button button-primary button-full" disabled={busy}>{busy ? 'Creating your account…' : 'Create my account'} <span>↗</span></button>
+        <button className="button button-primary button-full" disabled={busy}>{googleBusy ? 'Connecting to Google…' : busy ? 'Creating your account…' : 'Create my account'} <span>↗</span></button>
+        <div className="auth-divider"><span />or sign up with<span /></div>
+        <button type="button" className="button button-outline button-full" disabled={busy} onClick={continueWithGoogle}><Globe size={16} aria-hidden="true" />{googleBusy ? 'Connecting to Google…' : 'Continue with Google'}</button>
         <p className="auth-switch">Already have an account? <Link to="/login">Sign in</Link></p>
       </form></div>
     </div>
